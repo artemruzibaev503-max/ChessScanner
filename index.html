@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessScanner</title>
+<style>
+body {
+  background:#111827;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+h1 {color:#22c55e}
+button {
+  background:#16a34a;
+  color:white;
+  border:0;
+  padding:15px 22px;
+  border-radius:12px;
+  font-size:17px;
+  margin:8px;
+}
+video {
+  width:100%;
+  border-radius:12px;
+  margin-top:20px;
+  background:black;
+}
+</style>
+</head>
+<body>
+
+<h1>♟ ChessScanner</h1>
+<p>Шахматный сканер экрана</p>
+
+<button onclick="start()">Начать сканирование</button>
+<button onclick="stop()">Остановить</button>
+
+<video id="screen" autoplay playsinline></video>
+
+<p id="status">Ожидание запуска...</p>
+
+<script>
+let stream;
+
+async function start() {
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video:true
+    });
+
+    document.getElementById("screen").srcObject = stream;
+    document.getElementById("status").textContent =
+      "Экран подключён!";
+  } catch(e) {
+    document.getElementById("status").textContent =
+      "Не удалось подключить экран";
+  }
+}
+
+function stop() {
+  if(stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+  document.getElementById("screen").srcObject = null;
+  document.getElementById("status").textContent = "Остановлено";
+}
+</script>
+
+</body>
+</html>
